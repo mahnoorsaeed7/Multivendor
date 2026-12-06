@@ -17,11 +17,17 @@ export const authenticate = async (req, res, next) => {
     );
 
     const user = await User.findById(decoded.userId)
-      .select("-__v");
+      .select("-__v -googleId");
 
     if (!user) {
       return res.status(401).json({
         message: "User no longer exists",
+      });
+    }
+
+    if (user.accountStatus === "suspended") {
+      return res.status(403).json({
+        message: "Your account has been suspended",
       });
     }
 

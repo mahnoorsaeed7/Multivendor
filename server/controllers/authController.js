@@ -41,15 +41,20 @@ export const googleLogin = async (req, res) => {
       user = await User.create({
         googleId,
         email,
+        emailVerified: Boolean(emailVerified),
         name,
         avatar: picture || '',
         role: 'buyer', // Secure default role fallback
       });
     } else {
+      if (user.accountStatus === 'suspended') {
+        return res.status(403).json({ message: 'This account has been suspended' });
+      }
       // Keep user profile up-to-date with Google adjustments while preserving roles
       user.name = name;
       user.avatar = picture || user.avatar;
-      user.email = email; 
+      user.email = email;
+      user.emailVerified = Boolean(emailVerified);
       await user.save();
     }
 
@@ -67,10 +72,14 @@ export const googleLogin = async (req, res) => {
       message: 'Google authentication successful',
       user: {
         id: user._id,
+        _id: user._id,
         email: user.email,
         name: user.name,
         avatar: user.avatar,
         role: user.role,
+        shopName: user.shopName,
+        sellerApplication: user.sellerApplication,
+        followedVendors: user.followedVendors,
       },
     });
   } catch (error) {
@@ -104,17 +113,33 @@ export const mockLogin = async (req, res) => {
 
   try {
     const { role = 'buyer' } = req.body;
+    if (role === 'admin') {
+      return res.status(403).json({ message: 'Mock login cannot grant administrator privileges' });
+    }
+    if (!["buyer", "seller"].includes(role)) return res.status(400).json({ message: "Invalid mock role" });
     let user = await User.findOne({ email: `mock${role}@example.com` });
     if (!user) {
       user = await User.create({
         googleId: `mock_google_id_${role}`,
         email: `mock${role}@example.com`,
+        emailVerified: true,
         name: `Mock ${role.charAt(0).toUpperCase() + role.slice(1)}`,
         avatar: '',
         role: role,
+        sellerApplication: role === 'seller' ? { status: 'approved', shopName: 'Mock Seller' } : { status: 'none' },
       });
     } else {
+      if (user.accountStatus === 'suspended') {
+        return res.status(403).json({ message: 'This account has been suspended' });
+      }
       user.role = role;
+      if (role === 'seller') {
+        user.sellerApplication = {
+          ...(user.sellerApplication?.toObject ? user.sellerApplication.toObject() : user.sellerApplication || {}),
+          status: 'approved',
+          shopName: user.shopName || 'Mock Seller',
+        };
+      }
       await user.save();
     }
 
@@ -131,10 +156,14 @@ export const mockLogin = async (req, res) => {
       message: 'Mock login successful',
       user: {
         id: user._id,
+        _id: user._id,
         email: user.email,
         name: user.name,
         avatar: user.avatar,
         role: user.role,
+        shopName: user.shopName,
+        sellerApplication: user.sellerApplication,
+        followedVendors: user.followedVendors,
       },
     });
   } catch (error) {

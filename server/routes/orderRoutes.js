@@ -1,0 +1,11 @@
+import express from "express";
+import { createOrder, getBuyerOrders, getBuyerOrderById, getSellerOrders, updateOrderStatus } from "../controllers/orderController.js";
+import { authenticate } from "../middleware/authenticate.js";
+import { authorize } from "../middleware/authorize.js";
+const router = express.Router();
+router.post("/", authenticate, authorize("BUYER"), createOrder);
+router.get("/", authenticate, authorize("BUYER"), getBuyerOrders);
+router.get("/seller", authenticate, authorize("SELLER"), getSellerOrders);
+router.patch("/:id/status", authenticate, authorize("SELLER"), updateOrderStatus);
+router.get("/:id", authenticate, authorize("BUYER"), getBuyerOrderById);
+export default router;

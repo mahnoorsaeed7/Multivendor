@@ -4,14 +4,7 @@ import Product from '../models/Product.js';
 export const getCart = async (req, res) => {
 
   try {
-    let cart = await Cart.findOne({ buyer: req.user._id }).populate('items.product');
-
-    if (!cart) {
-      cart = await Cart.create({
-        buyer: req.user._id,
-        items: [],
-      });
-    }
+    const cart = await Cart.findOneAndUpdate({ buyer: req.user._id }, { $setOnInsert: { items: [] } }, { new: true, upsert: true, setDefaultsOnInsert: true }).populate('items.product');
 
     return res.status(200).json(cart);
   } catch (error) {
@@ -47,14 +40,7 @@ export const addToCart = async (req, res) => {
       return res.status(400).json({ message: 'Requested quantity exceeds available inventory' });
     }
 
-    let cart = await Cart.findOne({ buyer: req.user._id });
-
-    if (!cart) {
-      cart = await Cart.create({
-        buyer: req.user._id,
-        items: [],
-      });
-    }
+    const cart = await Cart.findOneAndUpdate({ buyer: req.user._id }, { $setOnInsert: { items: [] } }, { new: true, upsert: true, setDefaultsOnInsert: true });
 
     const existingItem = cart.items.find(
       (item) => item.product.toString() === productId
