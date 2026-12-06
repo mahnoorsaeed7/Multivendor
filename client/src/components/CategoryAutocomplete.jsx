@@ -74,14 +74,14 @@ const CategoryAutocomplete = ({
         onKeyDown={handleKeyDown}
         className={
           className ||
-          "w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+          "ui-input w-full"
         }
       />
       {open && suggestions.length > 0 && (
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-20 mt-1 max-h-48 w-full overflow-y-auto border border-neutral-200 bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-900"
+          className="glass-modal absolute z-20 mt-1.5 max-h-48 w-full overflow-y-auto rounded-xl p-1"
         >
           {suggestions.map((item, idx) => {
             const label = typeof item === "string" ? item : item.label;
@@ -96,10 +96,10 @@ const CategoryAutocomplete = ({
                   event.preventDefault();
                   selectLabel(item);
                 }}
-                className={`cursor-pointer px-3 py-2 text-sm transition-colors ${
+                className={`cursor-pointer rounded-lg px-3 py-2 text-sm transition-colors ${
                   isHighlighted
-                    ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950"
-                    : "text-neutral-800 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                    ? "bg-[#273647] text-[#F8F7F4] dark:bg-[#E7E4DC] dark:text-[#15181E]"
+                    : "text-[#1F242D] hover:bg-stone-900/5 dark:text-[#ECEAE3] dark:hover:bg-white/8"
                 }`}
               >
                 {label}

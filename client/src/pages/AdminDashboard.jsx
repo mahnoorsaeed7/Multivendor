@@ -39,14 +39,10 @@ const SECTIONS = [
 ];
 
 const money = (value) => `PKR ${Number(value || 0).toLocaleString()}`;
-const inputClass =
-  "border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100";
-const btnPrimary =
-  "bg-black px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white disabled:opacity-50 dark:bg-white dark:text-neutral-950";
-const btnOutline =
-  "border border-neutral-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:border-black disabled:opacity-50 dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-white";
-const btnDanger =
-  "border border-red-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-700 hover:bg-red-50 disabled:opacity-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/50";
+const inputClass = "ui-input";
+const btnPrimary = "ui-btn-primary px-3.5 py-2";
+const btnOutline = "ui-btn-secondary px-3 py-1.5";
+const btnDanger = "ui-btn-danger px-3 py-1.5";
 
 const AdminDashboard = () => {
   const dispatch = useDispatch();
@@ -192,17 +188,17 @@ const AdminDashboard = () => {
 
   if (user?.role !== "admin") {
     return (
-      <main className="mx-auto max-w-xl py-16 text-center">
-        <div className="border border-red-200 bg-white p-8 dark:border-red-900 dark:bg-neutral-900">
-          <h1 className="font-serif text-3xl text-neutral-900 dark:text-neutral-100">
+      <main className="mx-auto max-w-xl py-14 text-center">
+        <div className="glass-surface rounded-2xl border-rose-300/60 p-8 dark:border-rose-900/60">
+          <h1 className="ui-page-title">
             Access Denied
           </h1>
-          <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
+          <p className="mt-3 text-sm text-[#5B626E] dark:text-[#A4AAB5]">
             Administrator privileges are required to open the Admin Console.
           </p>
           <Link
             to="/products"
-            className="mt-6 inline-block bg-black px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white dark:bg-white dark:text-neutral-950"
+            className="ui-btn-primary mt-6 px-5"
           >
             Return to Storefront
           </Link>
@@ -214,29 +210,29 @@ const AdminDashboard = () => {
   const stats = dashboard?.stats || {};
 
   return (
-    <div className="min-h-[75vh] border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+    <div className="glass-surface min-h-[75vh] overflow-hidden rounded-2xl">
       {/* Admin Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 bg-neutral-50 px-5 py-4 dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-900/8 bg-white/50 px-5 py-4 backdrop-blur-md dark:border-white/8 dark:bg-white/[0.03]">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileNavOpen((prev) => !prev)}
-            className="border border-neutral-300 px-2.5 py-1 text-xs font-bold uppercase lg:hidden dark:border-neutral-700 dark:text-neutral-200"
+            className="ui-btn-secondary px-3 py-1.5 lg:hidden"
           >
             Menu
           </button>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+            <p className="ui-eyebrow">
               Admin Console / {activeLabel}
             </p>
-            <h1 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+            <h1 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#1E232B] dark:text-[#EFECE6]">
               Marketplace Governance
             </h1>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="border border-neutral-300 bg-white px-3 py-1.5 font-semibold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <span className="glass-subtle rounded-full px-3.5 py-1.5 font-medium text-[#3B4250] dark:text-[#D5D2CA]">
             Admin: {user.name} ({user.email})
           </span>
           <Link to="/products" className={btnOutline}>
@@ -248,10 +244,10 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[240px_1fr]">
+      <div className="grid lg:grid-cols-[248px_1fr]">
         {/* Admin Sidebar */}
         <aside
-          className={`border-b border-neutral-200 bg-neutral-50/70 p-4 lg:block lg:border-r lg:border-b-0 dark:border-neutral-800 dark:bg-neutral-950/60 ${
+          className={`border-b border-stone-900/8 bg-white/35 p-3.5 lg:block lg:border-r lg:border-b-0 dark:border-white/8 dark:bg-white/[0.02] ${
             mobileNavOpen ? "block" : "hidden"
           }`}
         >
@@ -266,25 +262,25 @@ const AdminDashboard = () => {
                     setActiveSection(section.id);
                     setMobileNavOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between px-3 py-2.5 text-left text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold uppercase tracking-wider transition-all ${
                     active
-                      ? "bg-black text-white dark:bg-white dark:text-neutral-950"
-                      : "text-neutral-600 hover:bg-neutral-200/70 hover:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+                      ? "bg-[#273647] text-[#F8F7F4] shadow-xs dark:bg-[#E7E4DC] dark:text-[#15181E]"
+                      : "text-[#5B626E] hover:bg-stone-900/5 hover:text-[#1F242D] dark:text-[#A4AAB5] dark:hover:bg-white/8 dark:hover:text-[#ECEAE3]"
                   }`}
                 >
                   <span>{section.label}</span>
                   {section.id === "applications" && Number(stats.pendingApplications || 0) > 0 && (
-                    <span className="rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] text-black">
+                    <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-900">
                       {stats.pendingApplications}
                     </span>
                   )}
                   {section.id === "withdrawals" && Number(stats.pendingWithdrawals || 0) > 0 && (
-                    <span className="rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] text-black">
+                    <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-900">
                       {stats.pendingWithdrawals}
                     </span>
                   )}
                   {section.id === "reviews" && Number(stats.reportedReviews || 0) > 0 && (
-                    <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] text-white">
+                    <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
                       {stats.reportedReviews}
                     </span>
                   )}
@@ -297,13 +293,13 @@ const AdminDashboard = () => {
         {/* Main Content */}
         <section className="min-w-0 p-5 sm:p-6">
           {error && (
-            <div className="mb-5 border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+            <div className="mb-5 rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
               {error}
             </div>
           )}
 
           {loading && !dashboard ? (
-            <p className="py-12 text-sm text-neutral-500 animate-pulse dark:text-neutral-400">
+            <p className="py-12 text-sm text-[#5B626E] animate-pulse dark:text-[#A4AAB5]">
               Loading administrator dashboard…
             </p>
           ) : (
@@ -311,7 +307,7 @@ const AdminDashboard = () => {
               {/* OVERVIEW */}
               {activeSection === "overview" && (
                 <div className="space-y-6">
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
                     {[
                       ["Total Users", stats.users],
                       ["Buyers", stats.buyers],
@@ -326,19 +322,19 @@ const AdminDashboard = () => {
                     ].map(([label, val]) => (
                       <div
                         key={label}
-                        className="border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-950/60"
+                        className="glass-subtle rounded-xl p-4"
                       >
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                        <p className="ui-eyebrow">
                           {label}
                         </p>
-                        <p className="mt-2 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+                        <p className="mt-2 font-serif text-xl sm:text-2xl font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                           {val ?? 0}
                         </p>
                       </div>
                     ))}
                   </div>
 
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  <p className="text-xs leading-relaxed text-[#5B626E] dark:text-[#A4AAB5]">
                     Revenue reflects verified paid and partially refunded Payment records net of
                     refunds (Gross: {money(stats.grossRevenue)}, Refunded:{" "}
                     {money(stats.refundedTotal)}). Unpaid, cancelled, and fully refunded orders are
@@ -346,20 +342,20 @@ const AdminDashboard = () => {
                   </p>
 
                   <div className="grid gap-6 lg:grid-cols-2">
-                    <div className="border border-neutral-200 p-4 dark:border-neutral-800">
-                      <h2 className="mb-3 font-serif text-lg text-neutral-900 dark:text-neutral-100">
+                    <div className="glass-subtle rounded-xl p-4 sm:p-5">
+                      <h2 className="ui-section-title mb-3">
                         Latest Orders
                       </h2>
-                      <div className="space-y-2 text-xs">
+                      <div className="space-y-2.5 text-xs">
                         {(dashboard?.latestOrders || []).slice(0, 8).map((o) => (
                           <div
                             key={o._id}
-                            className="flex justify-between border-b border-neutral-100 pb-2 dark:border-neutral-800"
+                            className="flex justify-between gap-2 border-b border-stone-900/6 pb-2 dark:border-white/6"
                           >
                             <span>
                               <b>#{o._id.slice(-8)}</b> · {o.buyer?.name || "Buyer"}
                             </span>
-                            <span>
+                            <span className="text-[#4F5663] dark:text-[#B8BDC7]">
                               {money(o.total)} · {o.paymentStatus} · {o.orderStatus}
                             </span>
                           </div>
@@ -367,20 +363,20 @@ const AdminDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="border border-neutral-200 p-4 dark:border-neutral-800">
-                      <h2 className="mb-3 font-serif text-lg text-neutral-900 dark:text-neutral-100">
+                    <div className="glass-subtle rounded-xl p-4 sm:p-5">
+                      <h2 className="ui-section-title mb-3">
                         Recent Audit Entries
                       </h2>
-                      <div className="space-y-2 text-xs">
+                      <div className="space-y-2.5 text-xs">
                         {auditLogs.slice(0, 8).map((entry) => (
                           <div
                             key={entry._id}
-                            className="flex justify-between gap-2 border-b border-neutral-100 pb-2 dark:border-neutral-800"
+                            className="flex justify-between gap-2 border-b border-stone-900/6 pb-2 dark:border-white/6"
                           >
                             <span>
                               <b>{entry.action}</b> · {entry.actorId?.email || entry.actorType}
                             </span>
-                            <span className="text-neutral-500 dark:text-neutral-400">
+                            <span className="text-[#7C828D] dark:text-[#8B92A0]">
                               {new Date(entry.createdAt).toLocaleString()}
                             </span>
                           </div>
@@ -434,24 +430,24 @@ const AdminDashboard = () => {
                         return (
                           <article
                             key={entry._id}
-                            className="flex flex-col justify-between gap-3 border border-neutral-200 p-4 sm:flex-row sm:items-center dark:border-neutral-800"
+                            className="glass-subtle flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                           >
                             <div className="space-y-1 text-xs">
                               <div className="flex flex-wrap items-center gap-2">
-                                <b className="text-sm text-neutral-900 dark:text-neutral-100">
+                                <b className="text-sm font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                                   {entry.name}
                                 </b>
-                                <span className="text-neutral-500 dark:text-neutral-400">
+                                <span className="text-[#5B626E] dark:text-[#A4AAB5]">
                                   {entry.email}
                                 </span>
-                                <span className="border border-neutral-300 px-2 py-0.5 text-[10px] font-bold uppercase dark:border-neutral-700">
+                                <span className="rounded-full border border-stone-900/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase dark:border-white/15">
                                   {entry.role}
                                 </span>
                                 <span
-                                  className={`px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
                                     entry.accountStatus === "suspended"
-                                      ? "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300"
-                                      : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                                      ? "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+                                      : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                                   }`}
                                 >
                                   {entry.accountStatus || "active"}
@@ -551,7 +547,7 @@ const AdminDashboard = () => {
                       return (
                         <article
                           key={applicant._id}
-                          className="flex flex-col justify-between gap-3 border border-neutral-200 p-4 sm:flex-row sm:items-center dark:border-neutral-800"
+                          className="glass-subtle flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                         >
                           <div className="space-y-1 text-xs">
                             <b className="text-sm text-neutral-900 dark:text-neutral-100">
@@ -668,7 +664,7 @@ const AdminDashboard = () => {
                       {products.map((p) => (
                         <article
                           key={p._id}
-                          className="flex flex-col justify-between gap-3 border border-neutral-200 p-4 sm:flex-row sm:items-center dark:border-neutral-800"
+                          className="glass-subtle flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                         >
                           <div className="space-y-1 text-xs">
                             <b className="text-sm text-neutral-900 dark:text-neutral-100">
@@ -808,7 +804,7 @@ const AdminDashboard = () => {
                       {orders.map((order) => (
                         <article
                           key={order._id}
-                          className="border border-neutral-200 p-4 text-xs dark:border-neutral-800"
+                          className="glass-subtle rounded-xl p-4 text-xs"
                         >
                           <div className="flex flex-wrap justify-between gap-2">
                             <div>
@@ -882,7 +878,7 @@ const AdminDashboard = () => {
                         return (
                           <article
                             key={w._id}
-                            className="flex flex-col justify-between gap-3 border border-neutral-200 p-4 sm:flex-row sm:items-center dark:border-neutral-800"
+                            className="glass-subtle flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                           >
                             <div className="space-y-1 text-xs">
                               <b className="text-sm text-neutral-900 dark:text-neutral-100">
@@ -993,20 +989,20 @@ const AdminDashboard = () => {
               {activeSection === "promotions" && (
                 <div className="grid gap-6 lg:grid-cols-2">
                   <div>
-                    <h2 className="mb-3 font-serif text-xl text-neutral-900 dark:text-neutral-100">
+                    <h2 className="ui-section-title mb-3">
                       Seller Coupons ({coupons.length})
                     </h2>
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {coupons.map((c) => (
                         <div
                           key={c._id}
-                          className="flex items-center justify-between gap-2 border border-neutral-200 p-3 text-xs dark:border-neutral-800"
+                          className="glass-subtle flex items-center justify-between gap-2 rounded-xl p-3.5 text-xs"
                         >
                           <div>
                             <b>{c.code}</b> · {c.discountValue}
                             {c.discountType === "percentage" ? "%" : " PKR"} ·{" "}
                             {c.seller?.shopName || c.seller?.name}
-                            <p className="text-neutral-500 dark:text-neutral-400">
+                            <p className="text-[#5B626E] dark:text-[#A4AAB5]">
                               {c.isActive ? "Active" : "Disabled"} · Used {c.usedCount || 0}
                               {c.usageLimit ? `/${c.usageLimit}` : ""}
                             </p>
@@ -1035,14 +1031,14 @@ const AdminDashboard = () => {
                   </div>
 
                   <div>
-                    <h2 className="mb-3 font-serif text-xl text-neutral-900 dark:text-neutral-100">
+                    <h2 className="ui-section-title mb-3">
                       Promotional Events ({events.length})
                     </h2>
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {events.map((ev) => (
                         <div
                           key={ev._id}
-                          className="flex items-center justify-between gap-2 border border-neutral-200 p-3 text-xs dark:border-neutral-800"
+                          className="glass-subtle flex items-center justify-between gap-2 rounded-xl p-3.5 text-xs"
                         >
                           <div>
                             <b>{ev.title}</b> · {ev.discountPercent}% ·{" "}
@@ -1100,7 +1096,7 @@ const AdminDashboard = () => {
                       {reviews.map((rev) => (
                         <article
                           key={rev._id}
-                          className="flex flex-col justify-between gap-3 border border-neutral-200 p-4 sm:flex-row sm:items-center dark:border-neutral-800"
+                          className="glass-subtle flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                         >
                           <div className="space-y-1 text-xs">
                             <div className="flex flex-wrap items-center gap-2">
@@ -1108,11 +1104,11 @@ const AdminDashboard = () => {
                               <span className="text-amber-600 dark:text-amber-400">
                                 {"★".repeat(rev.rating)}
                               </span>
-                              <span className="border border-neutral-300 px-1.5 py-0.5 text-[10px] uppercase dark:border-neutral-700">
+                              <span className="rounded-full border border-stone-900/12 px-2 py-0.5 text-[10px] uppercase dark:border-white/15">
                                 {rev.status || "visible"}
                               </span>
                               {rev.reported && (
-                                <span className="bg-red-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-red-800 dark:bg-red-950 dark:text-red-300">
+                                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
                                   Reported
                                 </span>
                               )}
@@ -1210,7 +1206,7 @@ const AdminDashboard = () => {
                       {auditLogs.map((log) => (
                         <article
                           key={log._id}
-                          className="border border-neutral-200 p-3 dark:border-neutral-800"
+                          className="glass-subtle rounded-xl p-3.5"
                         >
                           <div className="flex flex-wrap justify-between gap-2">
                             <span>
@@ -1239,20 +1235,20 @@ const AdminDashboard = () => {
       {/* Confirmation dialog for role / moderation / suspension */}
       {pendingActionDialog && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={pendingActionDialog.title}
         >
-          <div className="w-full max-w-md border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900">
-            <h3 className="font-serif text-xl text-neutral-900 dark:text-neutral-100">
+          <div className="glass-modal w-full max-w-md rounded-2xl p-6">
+            <h3 className="ui-section-title">
               {pendingActionDialog.title}
             </h3>
-            <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-300">
+            <p className="mt-2 text-xs leading-relaxed text-[#5B626E] dark:text-[#A4AAB5]">
               {pendingActionDialog.description}
             </p>
             <div className="mt-4">
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <label className="ui-eyebrow mb-1.5 block">
                 Reason {pendingActionDialog.requireReason ? "(required)" : "(optional)"}
               </label>
               <input

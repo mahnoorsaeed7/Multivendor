@@ -5,15 +5,15 @@ const CartSummary = ({ items }) => {
   }, 0);
 
   return (
-    <section className="border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-      <h2 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">Cart Summary</h2>
+    <section className="glass-surface rounded-2xl p-6">
+      <h2 className="ui-section-title">Cart Summary</h2>
 
-      <div className="mt-4 space-y-2 text-sm">
-        <div className="flex justify-between text-neutral-600 dark:text-neutral-400">
+      <div className="mt-4 space-y-2.5 text-sm">
+        <div className="flex justify-between text-[#5B626E] dark:text-[#A4AAB5]">
           <span>Subtotal</span>
           <span>PKR {subtotal.toLocaleString()}</span>
         </div>
-        <div className="flex justify-between border-t border-neutral-200 pt-3 font-semibold text-neutral-900 dark:border-neutral-800 dark:text-neutral-100">
+        <div className="flex justify-between border-t border-stone-900/8 pt-3 font-semibold text-[#1F242D] dark:border-white/8 dark:text-[#ECEAE3]">
           <span>Estimated Total</span>
           <span>PKR {subtotal.toLocaleString()}</span>
         </div>

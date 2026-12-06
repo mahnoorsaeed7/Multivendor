@@ -3,8 +3,7 @@ import { addAddress, deleteAddress, getProfile, updateProfile } from "../api.js"
 import { useAuth } from "../context/AuthContext.jsx";
 import SellerToBuyerConversionCard from "../components/SellerToBuyerConversionCard.jsx";
 
-const inputClass =
-  "w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100";
+const inputClass = "ui-input w-full";
 
 export default function Profile() {
   const { refreshUser } = useAuth();
@@ -85,32 +84,42 @@ export default function Profile() {
   };
 
   if (!profile) {
-    return <p className="py-12 text-neutral-600 dark:text-neutral-400">Loading profile…</p>;
+    return (
+      <div className="mx-auto max-w-4xl py-12">
+        <div className="glass-surface inline-block rounded-2xl px-6 py-4">
+          <p className="text-sm text-[#5B626E] animate-pulse dark:text-[#A4AAB5]">Loading profile…</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <main className="mx-auto max-w-4xl space-y-7 py-8">
+    <main className="mx-auto max-w-4xl space-y-7 py-6">
       <header>
-        <p className="text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+        <p className="ui-eyebrow">
           Account
         </p>
-        <h1 className="mt-2 font-serif text-4xl text-neutral-900 dark:text-neutral-100">
+        <h1 className="ui-page-title mt-1.5">
           Your profile
         </h1>
       </header>
 
       {error && (
-        <p className="border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+        <p className="rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
           {error}
         </p>
       )}
-      {message && <p className="text-sm text-emerald-700 dark:text-emerald-400">{message}</p>}
+      {message && (
+        <p className="rounded-xl border border-emerald-300/80 bg-emerald-50/80 p-3.5 text-sm text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
+          {message}
+        </p>
+      )}
 
-      <section className="border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-        <h2 className="mb-4 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+      <section className="glass-surface rounded-2xl p-6">
+        <h2 className="ui-section-title mb-4">
           Personal and shop details
         </h2>
-        <form onSubmit={saveProfile} className="grid gap-3 sm:grid-cols-2">
+        <form onSubmit={saveProfile} className="grid gap-3.5 sm:grid-cols-2">
           <input
             className={inputClass}
             value={form.name}
@@ -152,37 +161,37 @@ export default function Profile() {
           />
           <button
             type="submit"
-            className="bg-black px-5 py-3 text-xs font-bold uppercase text-white sm:col-span-2 dark:bg-white dark:text-neutral-950"
+            className="ui-btn-primary py-3 sm:col-span-2"
           >
             Save profile
           </button>
         </form>
       </section>
 
-      <section className="border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-        <h2 className="mb-4 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+      <section className="glass-surface rounded-2xl p-6">
+        <h2 className="ui-section-title mb-4">
           Delivery addresses
         </h2>
-        <div className="mb-5 space-y-2">
+        <div className="mb-5 space-y-2.5">
           {(profile.addresses || []).map((item) => (
             <div
               key={item._id}
-              className="flex justify-between gap-4 border-b border-neutral-200 pb-3 text-sm text-neutral-800 dark:border-neutral-800 dark:text-neutral-200"
+              className="glass-subtle flex justify-between gap-4 rounded-xl p-3.5 text-sm text-[#1F242D] dark:text-[#ECEAE3]"
             >
               <div>
-                <b>
+                <b className="font-semibold">
                   {item.label} {item.isDefault && "· Default"}
                 </b>
-                <p>
+                <p className="mt-0.5 text-xs text-[#4F5663] dark:text-[#B8BDC7]">
                   {item.recipient} · {item.phone}
                 </p>
-                <p className="text-neutral-600 dark:text-neutral-400">
+                <p className="text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                   {item.line1} {item.line2} · {item.city} {item.province} {item.postalCode}
                 </p>
               </div>
               <button
                 type="button"
-                className="text-xs text-red-700 dark:text-red-400"
+                className="ui-btn-danger self-start px-3 py-1"
                 onClick={async () => {
                   await deleteAddress(item._id);
                   await load();
@@ -193,7 +202,7 @@ export default function Profile() {
             </div>
           ))}
         </div>
-        <form onSubmit={saveAddress} className="grid gap-3 sm:grid-cols-2">
+        <form onSubmit={saveAddress} className="grid gap-3.5 sm:grid-cols-2">
           <input
             className={inputClass}
             placeholder="Address label"
@@ -246,17 +255,18 @@ export default function Profile() {
             value={address.postalCode}
             onChange={(e) => setAddress({ ...address, postalCode: e.target.value })}
           />
-          <label className="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300">
+          <label className="flex items-center gap-2 text-sm text-[#4F5663] dark:text-[#B8BDC7]">
             <input
               type="checkbox"
               checked={address.isDefault}
               onChange={(e) => setAddress({ ...address, isDefault: e.target.checked })}
+              className="h-4 w-4 rounded accent-[#273647] dark:accent-[#E7E4DC]"
             />{" "}
             Set as default
           </label>
           <button
             type="submit"
-            className="bg-black px-5 py-3 text-xs font-bold uppercase text-white dark:bg-white dark:text-neutral-950"
+            className="ui-btn-primary py-3"
           >
             Add address
           </button>

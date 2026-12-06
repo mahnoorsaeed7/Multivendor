@@ -114,18 +114,18 @@ const SellerToBuyerConversionCard = ({
 
   const modalContent = modalStep > 0 && (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label="Convert Seller Account to Buyer"
     >
-      <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto border border-red-300 bg-white p-6 shadow-xl dark:border-red-800 dark:bg-neutral-900">
-        <div className="flex items-start justify-between gap-4 border-b border-neutral-200 pb-4 dark:border-neutral-800">
+      <div className="glass-modal max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border-rose-300/60 p-6 dark:border-rose-800/50">
+        <div className="flex items-start justify-between gap-4 border-b border-stone-900/8 pb-4 dark:border-white/8">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-red-400">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-700 dark:text-rose-400">
               {modalStep === 1 ? "Step 1 of 2 · Conversion Review" : "Step 2 of 2 · Final Confirmation"}
             </p>
-            <h3 className="mt-1 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+            <h3 className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-[#1E232B] dark:text-[#EFECE6]">
               Switch to Buyer Account
             </h3>
           </div>
@@ -134,52 +134,52 @@ const SellerToBuyerConversionCard = ({
             onClick={resetModal}
             disabled={submitting}
             aria-label="Close conversion dialog"
-            className="text-sm font-bold text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold text-[#6B7280] transition-colors hover:bg-stone-900/6 hover:text-[#1F242D] dark:text-[#9CA3AF] dark:hover:bg-white/10 dark:hover:text-[#ECEAE3]"
           >
             ✕
           </button>
         </div>
 
         {/* Non-dismissible warning repeated inside confirmation dialog */}
-        <div className="mt-4 border border-red-300 bg-red-50 p-4 text-xs leading-relaxed text-red-900 dark:border-red-800 dark:bg-red-950/70 dark:text-red-200">
-          <p className="font-bold uppercase tracking-wider">Permanent Data Loss Warning</p>
+        <div className="mt-4 rounded-xl border border-rose-300/75 bg-rose-50/80 p-4 text-xs leading-relaxed text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
+          <p className="font-semibold uppercase tracking-wider">Permanent Data Loss Warning</p>
           <p className="mt-1.5">{warningText}</p>
-          <p className="mt-2 font-bold">
+          <p className="mt-2 font-semibold">
             {totalProducts} product listing{totalProducts === 1 ? "" : "s"} will be permanently deleted.
           </p>
         </div>
 
         {error && (
-          <div className="mt-4 border border-red-300 bg-red-50 p-3 text-xs font-medium text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+          <div className="mt-4 rounded-xl border border-rose-300/80 bg-rose-50/80 p-3 text-xs font-medium text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
             {error}
           </div>
         )}
 
         {modalStep === 1 && (
           <div className="mt-5 space-y-4">
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Account</span>
-                <p className="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
+            <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+              <div className="glass-subtle rounded-xl p-3">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Account</span>
+                <p className="mt-1 font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   {preview?.user?.email}
                 </p>
               </div>
-              <div className="border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">New Account Type</span>
-                <p className="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="glass-subtle rounded-xl p-3">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">New Account Type</span>
+                <p className="mt-1 font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   Buyer (Shop Closed)
                 </p>
               </div>
-              <div className="border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Products to Delete</span>
-                <p className="mt-1 font-semibold text-red-700 dark:text-red-400">
+              <div className="glass-subtle rounded-xl p-3">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Products to Delete</span>
+                <p className="mt-1 font-semibold text-rose-700 dark:text-rose-400">
                   {totalProducts} total ({preview?.activeProducts ?? 0} active,{" "}
                   {(preview?.draftProducts ?? 0) + (preview?.inactiveProducts ?? 0)} draft/inactive)
                 </p>
               </div>
-              <div className="border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Coupons &amp; Events</span>
-                <p className="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="glass-subtle rounded-xl p-3">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Coupons &amp; Events</span>
+                <p className="mt-1 font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   {preview?.activeCouponsCount ?? 0} coupons disabled ·{" "}
                   {preview?.activeEventsCount ?? 0} events removed
                 </p>
@@ -187,8 +187,8 @@ const SellerToBuyerConversionCard = ({
             </div>
 
             {blockers.length > 0 && (
-              <div className="border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
-                <p className="font-bold uppercase tracking-wider">
+              <div className="rounded-xl border border-amber-300/80 bg-amber-50/80 p-4 text-xs text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200">
+                <p className="font-semibold uppercase tracking-wider">
                   Unresolved Seller Obligations (Blocking Conversion)
                 </p>
                 <ul className="mt-2 list-disc space-y-1 pl-4">
@@ -199,11 +199,11 @@ const SellerToBuyerConversionCard = ({
               </div>
             )}
 
-            <div className="flex justify-end gap-3 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+            <div className="flex justify-end gap-3 border-t border-stone-900/8 pt-4 dark:border-white/8">
               <button
                 type="button"
                 onClick={resetModal}
-                className="border border-neutral-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:border-neutral-700 dark:text-neutral-300"
+                className="ui-btn-secondary"
               >
                 Cancel
               </button>
@@ -211,7 +211,7 @@ const SellerToBuyerConversionCard = ({
                 type="button"
                 disabled={!canConvert || loading}
                 onClick={() => setModalStep(2)}
-                className="bg-red-700 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="ui-btn-danger-solid"
               >
                 Continue to Final Confirmation
               </button>
@@ -221,12 +221,12 @@ const SellerToBuyerConversionCard = ({
 
         {modalStep === 2 && (
           <form onSubmit={handleConfirmConversion} className="mt-5 space-y-4">
-            <label className="flex items-start gap-2.5 text-xs text-neutral-800 dark:text-neutral-200 cursor-pointer">
+            <label className="flex items-start gap-2.5 text-xs text-[#1F242D] dark:text-[#ECEAE3] cursor-pointer">
               <input
                 type="checkbox"
                 checked={confirmationChecked}
                 onChange={(e) => setConfirmationChecked(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#273647] dark:accent-[#E7E4DC]"
               />
               <span>
                 I understand that all my seller product listings will be permanently deleted.
@@ -236,9 +236,9 @@ const SellerToBuyerConversionCard = ({
             <div>
               <label
                 htmlFor="conversion-phrase"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-300"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#5B626E] dark:text-[#A4AAB5]"
               >
-                Type <code className="font-mono text-red-700 dark:text-red-400">{REQUIRED_PHRASE}</code> to confirm
+                Type <code className="font-mono text-rose-700 dark:text-rose-400">{REQUIRED_PHRASE}</code> to confirm
               </label>
               <input
                 id="conversion-phrase"
@@ -246,7 +246,7 @@ const SellerToBuyerConversionCard = ({
                 value={confirmationPhrase}
                 onChange={(e) => setConfirmationPhrase(e.target.value)}
                 placeholder={REQUIRED_PHRASE}
-                className="w-full border border-neutral-300 bg-white px-3 py-2 font-mono text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                className="ui-input w-full font-mono"
                 autoComplete="off"
               />
             </div>
@@ -254,7 +254,7 @@ const SellerToBuyerConversionCard = ({
             <div>
               <label
                 htmlFor="conversion-reason"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#7C828D] dark:text-[#8B92A0]"
               >
                 Reason (optional, saved to audit log)
               </label>
@@ -264,16 +264,16 @@ const SellerToBuyerConversionCard = ({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Closing shop / switching to personal buying"
-                className="w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                className="ui-input w-full"
               />
             </div>
 
-            <div className="flex flex-wrap justify-between gap-3 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+            <div className="flex flex-wrap justify-between gap-3 border-t border-stone-900/8 pt-4 dark:border-white/8">
               <button
                 type="button"
                 disabled={submitting}
                 onClick={() => setModalStep(1)}
-                className="border border-neutral-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:border-neutral-700 dark:text-neutral-300"
+                className="ui-btn-secondary"
               >
                 Back
               </button>
@@ -284,7 +284,7 @@ const SellerToBuyerConversionCard = ({
                   !confirmationChecked ||
                   confirmationPhrase.trim() !== REQUIRED_PHRASE
                 }
-                className="bg-red-700 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="ui-btn-danger-solid px-5"
               >
                 {submitting
                   ? "Converting & Deleting Products…"
@@ -302,52 +302,52 @@ const SellerToBuyerConversionCard = ({
   }
 
   return (
-    <section className="border-2 border-red-200 bg-white p-6 dark:border-red-900/70 dark:bg-neutral-900">
+    <section className="glass-surface rounded-2xl border-rose-300/60 p-6 dark:border-rose-800/50">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-red-400">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-700 dark:text-rose-400">
             Account Type / Account Management · Destructive Zone
           </p>
-          <h2 className="mt-1 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+          <h2 className="mt-1 ui-section-title">
             Switch to Buyer Account
           </h2>
         </div>
         {preview && (
-          <span className="border border-neutral-300 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+          <span className="rounded-full border border-stone-900/12 bg-white/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#4F5663] dark:border-white/12 dark:bg-white/5 dark:text-[#D5D2CA]">
             Current Type: Seller ({preview.user?.shopStatus || "active"})
           </span>
         )}
       </div>
 
       {loading ? (
-        <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="mt-4 text-sm text-[#5B626E] dark:text-[#A4AAB5]">
           Loading seller account summary…
         </p>
       ) : (
         <>
           {preview && (
             <div className="mt-5 grid gap-3 sm:grid-cols-4">
-              <div className="border border-neutral-200 bg-neutral-50 p-3 text-xs dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Shop Name</span>
-                <p className="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="glass-subtle rounded-xl p-3.5 text-xs">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Shop Name</span>
+                <p className="mt-1 font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   {preview.user?.shopName}
                 </p>
               </div>
-              <div className="border border-neutral-200 bg-neutral-50 p-3 text-xs dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Total Listings</span>
-                <p className="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="glass-subtle rounded-xl p-3.5 text-xs">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Total Listings</span>
+                <p className="mt-1 font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   {totalProducts}
                 </p>
               </div>
-              <div className="border border-neutral-200 bg-neutral-50 p-3 text-xs dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Active / Draft-Inactive</span>
-                <p className="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="glass-subtle rounded-xl p-3.5 text-xs">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Active / Draft-Inactive</span>
+                <p className="mt-1 font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   {preview.activeProducts} /{" "}
                   {(preview.draftProducts || 0) + (preview.inactiveProducts || 0)}
                 </p>
               </div>
-              <div className="border border-neutral-200 bg-neutral-50 p-3 text-xs dark:border-neutral-800 dark:bg-neutral-950">
-                <span className="text-neutral-500 dark:text-neutral-400">Blockers</span>
+              <div className="glass-subtle rounded-xl p-3.5 text-xs">
+                <span className="text-[#7C828D] dark:text-[#8B92A0]">Blockers</span>
                 <p
                   className={`mt-1 font-semibold ${
                     blockers.length > 0
@@ -364,18 +364,18 @@ const SellerToBuyerConversionCard = ({
           {/* Persistent non-dismissible warning */}
           <div
             role="alert"
-            className="mt-5 border border-red-300 bg-red-50 p-4 text-xs leading-relaxed text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
+            className="mt-5 rounded-xl border border-rose-300/75 bg-rose-50/75 p-4 text-xs leading-relaxed text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/45 dark:text-rose-200"
           >
-            <p className="font-bold uppercase tracking-wider">Permanent Deletion Warning</p>
+            <p className="font-semibold uppercase tracking-wider">Permanent Deletion Warning</p>
             <p className="mt-1.5">{warningText}</p>
-            <p className="mt-2 font-bold">
+            <p className="mt-2 font-semibold">
               {totalProducts} product listing{totalProducts === 1 ? "" : "s"} will be permanently deleted.
             </p>
           </div>
 
           {blockers.length > 0 && (
-            <div className="mt-4 border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
-              <p className="font-bold uppercase tracking-wider">
+            <div className="mt-4 rounded-xl border border-amber-300/80 bg-amber-50/75 p-4 text-xs text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/45 dark:text-amber-200">
+              <p className="font-semibold uppercase tracking-wider">
                 Complete These Obligations Before Converting
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-4">
@@ -387,7 +387,7 @@ const SellerToBuyerConversionCard = ({
           )}
 
           {error && (
-            <p className="mt-4 text-xs font-medium text-red-700 dark:text-red-400">{error}</p>
+            <p className="mt-4 text-xs font-medium text-rose-700 dark:text-rose-400">{error}</p>
           )}
 
           <div className="mt-5 flex justify-end">
@@ -398,7 +398,7 @@ const SellerToBuyerConversionCard = ({
                 loadPreview();
                 setModalStep(1);
               }}
-              className="border border-red-700 bg-red-700 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-red-800 dark:border-red-600 dark:bg-red-600 dark:hover:bg-red-700"
+              className="ui-btn-danger-solid px-5"
             >
               Switch to Buyer Account
             </button>

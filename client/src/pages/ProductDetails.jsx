@@ -150,33 +150,35 @@ const ProductDetails = () => {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <p className="font-serif text-lg tracking-wide text-neutral-500 animate-pulse dark:text-neutral-400">
-          Loading Details...
-        </p>
+        <div className="glass-surface rounded-2xl px-8 py-5">
+          <p className="font-serif text-base tracking-wide text-[#5B626E] animate-pulse dark:text-[#A4AAB5]">
+            Loading Details...
+          </p>
+        </div>
       </div>
     );
   }
 
   if (error && !product) {
     return (
-      <div className="my-6 border border-red-200 bg-red-50 p-6 text-center dark:border-red-800 dark:bg-red-950/60">
-        <h3 className="font-serif text-lg font-semibold text-red-900 dark:text-red-100">
+      <div className="my-6 rounded-2xl border border-rose-300/80 bg-rose-50/80 p-6 text-center backdrop-blur-md dark:border-rose-800/60 dark:bg-rose-950/50">
+        <h3 className="font-serif text-lg font-semibold text-rose-900 dark:text-rose-100">
           Error Loading Product
         </h3>
-        <p className="mt-2 text-sm text-red-700 dark:text-red-300">{error}</p>
+        <p className="mt-2 text-sm text-rose-700 dark:text-rose-300">{error}</p>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="border border-neutral-200 bg-white py-16 text-center dark:border-neutral-800 dark:bg-neutral-900">
-        <h3 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+      <div className="glass-surface rounded-2xl py-16 text-center">
+        <h3 className="ui-section-title">
           Product Not Found
         </h3>
         <Link
           to="/products"
-          className="mt-4 inline-block font-sans text-sm text-neutral-700 underline hover:text-black dark:text-neutral-300 dark:hover:text-white"
+          className="ui-btn-secondary mt-5"
         >
           Back to Marketplace
         </Link>
@@ -209,16 +211,16 @@ const ProductDetails = () => {
   const following = sellerId ? isFollowing(sellerId) : false;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 font-sans">
+    <main className="mx-auto max-w-6xl px-2 py-4 font-sans sm:px-4 sm:py-6">
       <Link
         to="/products"
-        className="mb-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-400 transition-colors hover:text-black dark:text-neutral-500 dark:hover:text-white"
+        className="ui-btn-secondary mb-7 px-3.5 py-1.5 text-[11px]"
       >
         ← Back to Marketplace
       </Link>
 
-      <div className="grid gap-12 md:grid-cols-2">
-        <div className="relative flex aspect-square items-center justify-center overflow-hidden border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="grid gap-10 md:grid-cols-2">
+        <div className="glass-surface relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-[#F2EFE8]/85 p-6 dark:bg-[#13161C]/80">
           <img
             src={image || fallbackImage}
             alt={title}
@@ -228,7 +230,7 @@ const ProductDetails = () => {
             className="h-full w-full object-contain transition-transform duration-300 hover:scale-[1.02]"
           />
           {outOfStock && (
-            <span className="absolute bottom-4 left-4 bg-neutral-900 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white dark:bg-white dark:text-neutral-950">
+            <span className="absolute bottom-4 left-4 rounded-full bg-[#273647]/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#F8F7F4] backdrop-blur-sm dark:bg-[#E7E4DC]/90 dark:text-[#15181E]">
               Out of Stock
             </span>
           )}
@@ -237,7 +239,7 @@ const ProductDetails = () => {
         <div className="flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+              <span className="ui-eyebrow rounded-full bg-stone-900/5 px-3 py-1 dark:bg-white/8">
                 {category}
               </span>
               {reviewCount > 0 ? (
@@ -245,37 +247,37 @@ const ProductDetails = () => {
                   ★ {Number(rating).toFixed(1)} ({reviewCount} review{reviewCount !== 1 ? "s" : ""})
                 </span>
               ) : (
-                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                <span className="text-xs text-[#7C828D] dark:text-[#8B92A0]">
                   No reviews yet
                 </span>
               )}
             </div>
 
-            <h1 className="mt-2 font-serif text-4xl tracking-tight text-neutral-900 dark:text-neutral-100">
+            <h1 className="ui-page-title mt-3">
               {title}
             </h1>
 
-            <div className="mt-4 flex items-baseline justify-between border-y border-neutral-200 py-4 dark:border-neutral-800">
+            <div className="mt-5 flex items-baseline justify-between border-y border-stone-900/8 py-4 dark:border-white/8">
               <div>
-                <span className="text-xs font-medium text-neutral-400 dark:text-neutral-500">
+                <span className="ui-eyebrow">
                   Price
                 </span>
-                <p className="mt-1 font-sans text-3xl font-bold text-neutral-900 dark:text-neutral-100">
+                <p className="mt-1 font-sans text-2xl font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                   PKR {price.toLocaleString()}
                 </p>
               </div>
               <span
-                className={`px-2 py-1 text-xs font-bold uppercase ${
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${
                   outOfStock
-                    ? "bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300"
-                    : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                    ? "bg-rose-50/85 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300"
+                    : "bg-emerald-50/85 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
                 }`}
               >
                 {outOfStock ? "Out of stock" : `${inventory} items available`}
               </span>
             </div>
 
-            <p className="mt-6 font-sans text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+            <p className="mt-5 font-sans text-sm leading-relaxed text-[#4F5663] dark:text-[#B8BDC7]">
               {description}
             </p>
           </div>
@@ -283,27 +285,27 @@ const ProductDetails = () => {
           {product.isAuction ? (
             <form
               onSubmit={handleBidSubmit}
-              className="mt-8 border-b border-neutral-200 pb-8 dark:border-neutral-800"
+              className="mt-7 border-b border-stone-900/8 pb-7 dark:border-white/8"
             >
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                     Current bid · {product.bidCount || 0} bids
                   </span>
-                  <p className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+                  <p className="font-serif text-xl font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                     PKR {Number(product.currentBid ?? product.startingBid ?? price).toLocaleString()}
                   </p>
                 </div>
-                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                <span className="text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                   Auction ends{" "}
                   {product.auctionEndTime
                     ? new Date(product.auctionEndTime).toLocaleString()
                     : "—"}
                 </span>
               </div>
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex gap-2.5">
                 <input
-                  className="min-w-0 flex-1 border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                  className="ui-input min-w-0 flex-1"
                   type="number"
                   min={Number(product.currentBid ?? product.startingBid ?? price) + 1}
                   step="1"
@@ -314,23 +316,23 @@ const ProductDetails = () => {
                 />
                 <button
                   type="submit"
-                  className="bg-black px-5 py-2 text-xs font-bold uppercase text-white dark:bg-white dark:text-neutral-950"
+                  className="ui-btn-primary px-5"
                 >
                   Place bid
                 </button>
               </div>
               {bidMessage && (
-                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{bidMessage}</p>
+                <p className="mt-2.5 text-sm text-[#4F5663] dark:text-[#B8BDC7]">{bidMessage}</p>
               )}
             </form>
           ) : (
             !outOfStock && (
-              <div className="mt-8 border-b border-neutral-200 pb-8 dark:border-neutral-800">
-                <div className="flex items-center gap-4">
+              <div className="mt-7 border-b border-stone-900/8 pb-7 dark:border-white/8">
+                <div className="flex items-end gap-4">
                   <div className="w-24">
                     <label
                       htmlFor="quantity-input"
-                      className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500"
+                      className="ui-eyebrow mb-1.5 block"
                     >
                       Quantity
                     </label>
@@ -344,20 +346,20 @@ const ProductDetails = () => {
                         const val = Math.max(1, Math.min(inventory, Number(e.target.value) || 1));
                         setQuantity(val);
                       }}
-                      className="w-full border border-neutral-300 bg-white p-2 text-center text-sm text-neutral-900 focus:border-black focus:outline-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                      className="ui-input w-full text-center"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleAddToCart}
                     disabled={adding}
-                    className="mt-4 flex-1 bg-black py-3.5 font-sans text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-neutral-800 disabled:opacity-50 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+                    className="ui-btn-primary flex-1 py-3 tracking-widest"
                   >
                     {adding ? "Adding..." : "Add to Cart"}
                   </button>
                 </div>
                 {error && (
-                  <p className="mt-2 text-xs font-medium text-red-600 dark:text-red-400">
+                  <p className="mt-2.5 text-xs font-medium text-rose-700 dark:text-rose-400">
                     {error}
                   </p>
                 )}
@@ -366,18 +368,18 @@ const ProductDetails = () => {
           )}
 
           {sellerId && (
-            <div className="mt-8 flex flex-col justify-between border border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-800 dark:bg-neutral-900">
+            <div className="glass-surface mt-7 flex flex-col justify-between rounded-2xl p-5 sm:p-6">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                <span className="ui-eyebrow">
                   Vendor Profile
                 </span>
                 <div className="mt-3 flex items-start justify-between">
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-neutral-900 dark:text-neutral-100">
+                    <h3 className="font-serif text-lg font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                       {sellerName}
                     </h3>
                     {sellerOrigin && (
-                      <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                      <p className="mt-0.5 text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                         Located in {sellerOrigin}
                       </p>
                     )}
@@ -385,30 +387,30 @@ const ProductDetails = () => {
                   <div className="text-right">
                     {sellerReviewCount > 0 ? (
                       <>
-                        <span className="font-bold text-amber-600 dark:text-amber-400">
+                        <span className="font-semibold text-amber-600 dark:text-amber-400">
                           ★ {sellerRating.toFixed(1)}
                         </span>
-                        <p className="mt-0.5 text-[10px] text-neutral-400 dark:text-neutral-500">
+                        <p className="mt-0.5 text-[11px] text-[#7C828D] dark:text-[#8B92A0]">
                           {sellerReviewCount} Seller Reviews
                         </p>
                       </>
                     ) : (
-                      <p className="text-[11px] text-neutral-400 dark:text-neutral-500">
+                      <p className="text-[11px] text-[#7C828D] dark:text-[#8B92A0]">
                         No seller reviews yet
                       </p>
                     )}
                   </div>
                 </div>
                 {sellerBio && (
-                  <p className="mt-3 text-xs italic leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-3 text-xs italic leading-relaxed text-[#4F5663] dark:text-[#B8BDC7]">
                     &ldquo;{sellerBio}&rdquo;
                   </p>
                 )}
               </div>
 
-              <div className="mt-5 text-right">
+              <div className="mt-5 flex flex-wrap justify-end gap-2">
                 {isOwnListing ? (
-                  <span className="inline-block border border-neutral-300 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
+                  <span className="glass-subtle rounded-xl px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5B626E] dark:text-[#A4AAB5]">
                     Your Listing
                   </span>
                 ) : (
@@ -416,18 +418,14 @@ const ProductDetails = () => {
                     <button
                       type="button"
                       onClick={handleFollowClick}
-                      className={`border px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-                        following
-                          ? "border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
-                          : "border-black bg-black text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
-                      }`}
+                      className={following ? "ui-btn-secondary" : "ui-btn-primary"}
                     >
                       {following ? "Following Vendor" : "Follow Vendor"}
                     </button>
                     <button
                       type="button"
                       onClick={handleMessageSeller}
-                      className="ml-2 border border-neutral-300 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="ui-btn-secondary"
                     >
                       Message Seller
                     </button>
@@ -439,22 +437,22 @@ const ProductDetails = () => {
         </div>
       </div>
 
-      <section className="mt-12 grid gap-8 border-t border-neutral-200 pt-8 md:grid-cols-2 dark:border-neutral-800">
-        <div>
-          <h2 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+      <section className="mt-12 grid gap-8 border-t border-stone-900/8 pt-8 md:grid-cols-2 dark:border-white/8">
+        <div className="glass-surface rounded-2xl p-6">
+          <h2 className="ui-section-title">
             Customer reviews
           </h2>
           {reviews.length === 0 && (
-            <p className="mt-3 text-sm text-neutral-500 dark:text-neutral-400">No reviews yet.</p>
+            <p className="mt-3 text-sm text-[#5B626E] dark:text-[#A4AAB5]">No reviews yet.</p>
           )}
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 space-y-3.5">
             {reviews.map((review) => (
               <article
                 key={review._id}
-                className="border-b border-neutral-200 pb-3 dark:border-neutral-800"
+                className="glass-subtle rounded-xl p-4"
               >
                 <div className="flex justify-between gap-2">
-                  <b className="text-sm text-neutral-900 dark:text-neutral-100">
+                  <b className="text-sm font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                     {review.buyer?.name || "Customer"}
                   </b>
                   <div className="flex items-center gap-3">
@@ -472,14 +470,14 @@ const ProductDetails = () => {
                             showToast(err?.message || "Could not report review", "error");
                           }
                         }}
-                        className="text-[11px] underline text-neutral-400 hover:text-red-600 dark:text-neutral-500 dark:hover:text-red-400"
+                        className="text-[11px] underline text-[#7C828D] hover:text-rose-600 dark:text-[#8B92A0] dark:hover:text-rose-400"
                       >
                         Report
                       </button>
                     )}
                   </div>
                 </div>
-                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+                <p className="mt-2 text-sm leading-relaxed text-[#4F5663] dark:text-[#B8BDC7]">
                   {review.comment}
                 </p>
               </article>
@@ -487,18 +485,18 @@ const ProductDetails = () => {
           </div>
         </div>
 
-        <div>
-          <h2 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+        <div className="glass-surface rounded-2xl p-6">
+          <h2 className="ui-section-title">
             Write a review
           </h2>
           {eligibleOrders.length === 0 ? (
-            <p className="mt-3 text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="mt-3 text-sm leading-relaxed text-[#5B626E] dark:text-[#A4AAB5]">
               Reviews are available after a paid order containing this product has been delivered.
             </p>
           ) : (
             <form onSubmit={handleReviewSubmit} className="mt-4 space-y-3">
               <select
-                className="w-full border border-neutral-300 bg-white p-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                className="ui-input w-full"
                 value={reviewForm.orderId}
                 onChange={(e) => setReviewForm({ ...reviewForm, orderId: e.target.value })}
                 required
@@ -511,7 +509,7 @@ const ProductDetails = () => {
                 ))}
               </select>
               <select
-                className="w-full border border-neutral-300 bg-white p-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                className="ui-input w-full"
                 value={reviewForm.rating}
                 onChange={(e) => setReviewForm({ ...reviewForm, rating: e.target.value })}
               >
@@ -522,7 +520,7 @@ const ProductDetails = () => {
                 <option value="1">1 star</option>
               </select>
               <textarea
-                className="w-full border border-neutral-300 bg-white p-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                className="ui-input w-full"
                 rows="4"
                 placeholder="Share your experience"
                 value={reviewForm.comment}
@@ -531,14 +529,14 @@ const ProductDetails = () => {
               />
               <button
                 type="submit"
-                className="bg-black px-5 py-3 text-xs font-bold uppercase text-white dark:bg-white dark:text-neutral-950"
+                className="ui-btn-primary px-5 py-2.5"
               >
                 Submit review
               </button>
             </form>
           )}
           {reviewMessage && (
-            <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">{reviewMessage}</p>
+            <p className="mt-3 text-sm text-[#4F5663] dark:text-[#B8BDC7]">{reviewMessage}</p>
           )}
         </div>
       </section>

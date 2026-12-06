@@ -14,16 +14,16 @@ const ToastContainer = () => {
       {toasts.map((toast) => {
         const toneClass =
           toast.type === "error"
-            ? "border-red-300 bg-red-50 text-red-900 dark:border-red-800 dark:bg-red-950/95 dark:text-red-100"
+            ? "border-rose-300/80 bg-rose-50/90 text-rose-900 dark:border-rose-800/70 dark:bg-rose-950/90 dark:text-rose-100"
             : toast.type === "success"
-            ? "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/95 dark:text-emerald-100"
-            : "border-neutral-300 bg-white text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100";
+            ? "border-emerald-300/80 bg-emerald-50/90 text-emerald-950 dark:border-emerald-800/70 dark:bg-emerald-950/90 dark:text-emerald-100"
+            : "border-stone-900/12 bg-white/88 text-[#1F242D] dark:border-white/12 dark:bg-[#191D25]/90 dark:text-[#ECEAE3]";
 
         return (
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto flex items-center justify-between gap-3 border px-4 py-3 text-xs font-medium shadow-lg transition-all ${toneClass}`}
+            className={`pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs font-medium backdrop-blur-xl shadow-lg transition-all ${toneClass}`}
           >
             <span>{toast.message}</span>
             <div className="flex items-center gap-2 shrink-0">
@@ -34,7 +34,7 @@ const ToastContainer = () => {
                     toast.onAction();
                     dismissToast(toast.id);
                   }}
-                  className="border border-current px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider hover:opacity-80"
+                  className="rounded-lg border border-current px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider hover:opacity-80"
                 >
                   {toast.actionLabel}
                 </button>
@@ -43,7 +43,7 @@ const ToastContainer = () => {
                 type="button"
                 onClick={() => dismissToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="opacity-70 hover:opacity-100 font-bold"
+                className="flex h-6 w-6 items-center justify-center rounded-full font-semibold opacity-70 transition-colors hover:bg-black/5 hover:opacity-100 dark:hover:bg-white/10"
               >
                 ✕
               </button>

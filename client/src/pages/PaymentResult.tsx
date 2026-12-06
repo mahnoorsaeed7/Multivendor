@@ -134,17 +134,17 @@ const PaymentResult = () => {
       : "Confirming payment";
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16 md:px-12">
-      <div className="max-w-2xl border-y border-neutral-200 py-12 dark:border-neutral-800">
-        <p className="font-sans text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+    <main className="mx-auto max-w-3xl px-2 py-12 sm:px-4">
+      <div className="glass-surface rounded-2xl p-8 sm:p-10">
+        <p className="ui-eyebrow">
           Payment
         </p>
 
-        <h1 className="mt-3 font-serif text-5xl tracking-tight text-neutral-900 dark:text-neutral-100">
+        <h1 className="ui-page-title mt-2">
           {heading}
         </h1>
 
-        <p className="mt-5 font-sans leading-relaxed text-neutral-600 dark:text-neutral-300">
+        <p className="mt-4 font-sans text-sm leading-relaxed text-[#4F5663] dark:text-[#B8BDC7]">
           {message}
         </p>
 
@@ -155,7 +155,7 @@ const PaymentResult = () => {
                 type="button"
                 onClick={handleRetryPayment}
                 disabled={retrying}
-                className="bg-black px-5 py-3 font-sans text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-50 active:scale-[0.98] dark:bg-white dark:text-neutral-950"
+                className="ui-btn-primary px-5 py-3"
               >
                 {retrying ? "Redirecting…" : "Retry payment"}
               </button>
@@ -163,14 +163,14 @@ const PaymentResult = () => {
 
             <Link
               to="/orders"
-              className="bg-black px-5 py-3 font-sans text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] dark:bg-white dark:text-neutral-950"
+              className="ui-btn-primary px-5 py-3"
             >
               View orders
             </Link>
 
             <Link
               to="/products"
-              className="border border-neutral-300 bg-transparent px-5 py-3 font-sans text-sm font-medium text-neutral-900 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] dark:border-neutral-700 dark:text-neutral-100"
+              className="ui-btn-secondary px-5 py-3"
             >
               Continue shopping
             </Link>

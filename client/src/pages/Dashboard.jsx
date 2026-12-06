@@ -20,13 +20,11 @@ import CategoryAutocomplete from "../components/CategoryAutocomplete.jsx";
 import SellerToBuyerConversionCard from "../components/SellerToBuyerConversionCard.jsx";
 import { archiveCatalogProduct, upsertCatalogProduct } from "../store/productsSlice.js";
 
-const fieldClass =
-  "w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100";
-const buttonClass =
-  "bg-black px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white disabled:opacity-50 dark:bg-white dark:text-neutral-950";
+const fieldClass = "ui-input w-full";
+const buttonClass = "ui-btn-primary";
 const Card = ({ title, children }) => (
-  <section className="border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
-    <h2 className="mb-4 font-serif text-xl text-neutral-900 dark:text-neutral-100">{title}</h2>
+  <section className="glass-surface rounded-2xl p-5 sm:p-6">
+    <h2 className="ui-section-title mb-4">{title}</h2>
     {children}
   </section>
 );
@@ -120,16 +118,16 @@ export default function Dashboard() {
 
     if (appStatus === "pending") {
       return (
-        <main className="mx-auto max-w-xl py-12">
+        <main className="mx-auto max-w-xl py-10">
           <Card title="Seller Application Pending">
-            <p className="text-sm text-neutral-600 dark:text-neutral-300">
+            <p className="text-sm leading-relaxed text-[#4F5663] dark:text-[#B8BDC7]">
               Your seller shop application for{" "}
-              <b className="text-neutral-900 dark:text-neutral-100">
+              <b className="font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                 {user.sellerApplication?.shopName}
               </b>{" "}
               is currently awaiting administrator approval.
             </p>
-            <div className="mt-4 border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+            <div className="mt-4 rounded-xl border border-amber-300/80 bg-amber-50/80 p-3.5 text-xs leading-relaxed text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200">
               Status: <b>Pending review</b> · Submitted{" "}
               {user.sellerApplication?.submittedAt
                 ? new Date(user.sellerApplication.submittedAt).toLocaleString()
@@ -142,17 +140,17 @@ export default function Dashboard() {
     }
 
     return (
-      <main className="mx-auto max-w-xl py-12">
+      <main className="mx-auto max-w-xl py-10">
         <Card title="Apply to open your seller shop">
           {appStatus === "rejected" && (
-            <div className="mb-4 border border-red-300 bg-red-50 p-3 text-xs text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+            <div className="mb-4 rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 text-xs text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
               <b>Previous application rejected</b>
               {user.sellerApplication?.rejectionReason
                 ? `: ${user.sellerApplication.rejectionReason}`
                 : ". Please update your details and resubmit."}
             </div>
           )}
-          <p className="mb-4 text-sm text-neutral-600 dark:text-neutral-300">
+          <p className="mb-4 text-sm leading-relaxed text-[#4F5663] dark:text-[#B8BDC7]">
             Submit your shop details for administrator verification. Once approved, you can list
             products, manage orders, publish promotions, issue coupons, and request payouts.
           </p>
@@ -207,31 +205,31 @@ export default function Dashboard() {
     const seller = data || {};
     const stats = seller.stats || {};
     return (
-      <main className="space-y-8 py-5">
+      <main className="space-y-7 py-5">
         <header>
-          <p className="text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          <p className="ui-eyebrow">
             Seller workspace
           </p>
-          <h1 className="mt-2 font-serif text-4xl text-neutral-900 dark:text-neutral-100">
+          <h1 className="ui-page-title mt-1.5">
             {user.shopName || user.name}
           </h1>
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+          <p className="mt-2 text-sm text-[#5B626E] dark:text-[#A4AAB5]">
             Manage your catalog, customer orders, offers and payouts.
           </p>
         </header>
 
         {error && (
-          <p className="border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+          <p className="rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
             {error}
           </p>
         )}
         {notice && (
-          <p className="border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+          <p className="rounded-xl border border-emerald-300/80 bg-emerald-50/80 p-3.5 text-sm text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
             {notice}
           </p>
         )}
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Products", stats.productCount],
             ["Active products", stats.activeProducts],
@@ -239,13 +237,13 @@ export default function Dashboard() {
             ["Available balance", money(stats.availableBalance)],
           ].map(([label, value]) => (
             <div
-              className="border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
+              className="glass-surface rounded-2xl p-4 sm:p-5"
               key={label}
             >
-              <p className="text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+              <p className="ui-eyebrow">
                 {label}
               </p>
-              <p className="mt-2 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+              <p className="mt-2 font-serif text-xl sm:text-2xl font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                 {value ?? "—"}
               </p>
             </div>
@@ -495,13 +493,13 @@ export default function Dashboard() {
                 Create coupon
               </button>
             </form>
-            <div className="mt-4 space-y-2">
+            <div className="mt-5 space-y-2">
               {(seller.coupons || []).map((coupon) => (
                 <div
                   key={coupon._id}
-                  className="flex justify-between border-t border-neutral-200 pt-2 text-sm dark:border-neutral-800"
+                  className="glass-subtle flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm"
                 >
-                  <span className="text-neutral-800 dark:text-neutral-200">
+                  <span className="text-[#1F242D] dark:text-[#ECEAE3]">
                     <b>{coupon.code}</b> · {coupon.discountValue}
                     {coupon.discountType === "percentage" ? "%" : " PKR"}
                     {coupon.usageLimit != null
@@ -510,7 +508,7 @@ export default function Dashboard() {
                   </span>
                   <button
                     type="button"
-                    className="text-red-700 dark:text-red-400"
+                    className="ui-btn-danger px-2.5 py-1 text-[11px]"
                     onClick={() => run(() => deleteCoupon(coupon._id), "Coupon deleted.")}
                   >
                     Delete
@@ -603,18 +601,18 @@ export default function Dashboard() {
                 Publish event
               </button>
             </form>
-            <div className="mt-4 space-y-2">
+            <div className="mt-5 space-y-2">
               {(seller.events || []).map((event) => (
                 <div
                   key={event._id}
-                  className="flex items-center justify-between border-t border-neutral-200 pt-2 text-sm dark:border-neutral-800"
+                  className="glass-subtle flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm"
                 >
-                  <span className="text-neutral-800 dark:text-neutral-200">
+                  <span className="text-[#1F242D] dark:text-[#ECEAE3]">
                     {event.title} · {event.discountPercent}%
                   </span>
                   <button
                     type="button"
-                    className="text-red-700 dark:text-red-400"
+                    className="ui-btn-danger px-2.5 py-1 text-[11px]"
                     onClick={() => run(() => deleteEvent(event._id), "Event deleted.")}
                   >
                     Delete
@@ -681,10 +679,10 @@ export default function Dashboard() {
                 Request payout
               </button>
             </form>
-            <div className="mt-4 space-y-1">
+            <div className="mt-5 space-y-2">
               {(seller.withdrawals || []).map((w) => (
                 <p
-                  className="border-t border-neutral-200 pt-2 text-xs text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+                  className="glass-subtle rounded-xl px-3.5 py-2.5 text-xs text-[#3B4250] dark:text-[#D5D2CA]"
                   key={w._id}
                 >
                   {money(w.amount)} · {w.method} · <b>{w.status}</b>
@@ -699,11 +697,11 @@ export default function Dashboard() {
             {(seller.products || []).map((product) => (
               <div
                 key={product._id}
-                className="flex flex-col justify-between gap-3 border-b border-neutral-200 pb-3 sm:flex-row sm:items-center dark:border-neutral-800"
+                className="glass-subtle flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
               >
                 <div>
-                  <b className="text-neutral-900 dark:text-neutral-100">{product.title}</b>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  <b className="font-semibold text-[#1F242D] dark:text-[#ECEAE3]">{product.title}</b>
+                  <p className="mt-0.5 text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                     {product.category} · {money(product.price)} · Stock {product.inventory} ·{" "}
                     {product.status}
                   </p>
@@ -712,7 +710,7 @@ export default function Dashboard() {
                   {product.status === "active" && (
                     <button
                       type="button"
-                      className="border border-neutral-300 px-3 py-1 text-xs text-neutral-800 hover:border-black dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-white"
+                      className="ui-btn-secondary px-3 py-1.5"
                       onClick={() =>
                         setEditingProduct({
                           _id: product._id,
@@ -730,7 +728,7 @@ export default function Dashboard() {
                   )}
                   <button
                     type="button"
-                    className="border border-red-200 px-3 py-1 text-xs text-red-700 dark:border-red-800 dark:text-red-400"
+                    className="ui-btn-danger px-3 py-1.5"
                     onClick={() =>
                       run(async () => {
                         await apiFetch(`/api/products/${product._id}`, { method: "DELETE" });
@@ -748,20 +746,20 @@ export default function Dashboard() {
 
         {editingProduct && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-xs"
             role="dialog"
             aria-modal="true"
             aria-label="Edit product"
           >
-            <div className="w-full max-w-lg border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+            <div className="glass-modal w-full max-w-lg rounded-2xl p-6">
+              <div className="mb-4 flex items-center justify-between border-b border-stone-900/8 pb-3 dark:border-white/8">
+                <h2 className="ui-section-title">
                   Edit product
                 </h2>
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="text-sm font-bold text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold text-[#6B7280] transition-colors hover:bg-stone-900/6 hover:text-[#1F242D] dark:text-[#9CA3AF] dark:hover:bg-white/10 dark:hover:text-[#ECEAE3]"
                 >
                   ✕
                 </button>
@@ -852,7 +850,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={() => setEditingProduct(null)}
-                    className="border border-neutral-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:border-neutral-700 dark:text-neutral-300"
+                    className="ui-btn-secondary"
                   >
                     Cancel
                   </button>
@@ -866,9 +864,9 @@ export default function Dashboard() {
         )}
 
         <Card title="Customer orders">
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {(seller.orders || []).length === 0 && (
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">No orders yet.</p>
+              <p className="text-sm text-[#5B626E] dark:text-[#A4AAB5]">No orders yet.</p>
             )}
             {(seller.orders || []).map((order) => {
               const own = order.items || [];
@@ -879,21 +877,21 @@ export default function Dashboard() {
               return (
                 <div
                   key={order._id}
-                  className="border-b border-neutral-200 pb-3 dark:border-neutral-800"
+                  className="glass-subtle rounded-xl p-4"
                 >
                   <div className="flex flex-wrap justify-between gap-2">
-                    <b className="text-neutral-900 dark:text-neutral-100">
+                    <b className="font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                       Order #{order._id.slice(-8)}
                     </b>
-                    <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                    <span className="text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                       {order.buyer?.name || "Customer"} · {order.paymentStatus}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">
+                  <p className="mt-1.5 text-sm text-[#3B4250] dark:text-[#D5D2CA]">
                     {own.map((i) => `${i.title} × ${i.quantity}`).join(", ")}
                   </p>
-                  <div className="mt-2 flex items-center justify-between">
-                    <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                  <div className="mt-3 flex items-center justify-between">
+                    <span className="text-xs text-[#5B626E] dark:text-[#A4AAB5]">
                       Status: {own.map((i) => i.fulfillmentStatus).join(", ")}
                     </span>
                     {next && order.paymentStatus === "paid" && (

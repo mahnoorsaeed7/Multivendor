@@ -26,9 +26,9 @@ const CartItem = ({ item }) => {
   };
 
   return (
-    <article className="flex flex-col gap-4 border border-neutral-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800 dark:bg-neutral-900">
+    <article className="glass-surface flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div className="flex items-center gap-4 min-w-0">
-        <div className="h-20 w-20 shrink-0 border border-neutral-200 bg-neutral-50 p-1.5 dark:border-neutral-700 dark:bg-neutral-950">
+        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-stone-900/8 bg-[#F2EFE8]/80 p-1.5 dark:border-white/8 dark:bg-[#13161C]/80">
           <img
             src={product.image || fallbackImage}
             alt={product.title}
@@ -39,17 +39,17 @@ const CartItem = ({ item }) => {
           />
         </div>
         <div className="min-w-0">
-          <h3 className="truncate font-serif text-lg text-neutral-900 dark:text-neutral-100">
+          <h3 className="truncate font-serif text-base sm:text-lg font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
             {product.title}
           </h3>
-          <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="mt-1 text-sm text-[#5B626E] dark:text-[#A4AAB5]">
             PKR {Number(product.price || 0).toLocaleString()} each
           </p>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-4 sm:justify-end">
-        <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+        <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B626E] dark:text-[#A4AAB5]">
           Qty
           <input
             type="number"
@@ -57,18 +57,18 @@ const CartItem = ({ item }) => {
             max={product.inventory || undefined}
             value={item.quantity}
             onChange={(e) => handleQuantityChange(Number(e.target.value))}
-            className="w-16 border border-neutral-300 bg-white px-2 py-1 text-center text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+            className="ui-input w-16 py-1.5 text-center"
           />
         </label>
 
-        <p className="min-w-[110px] text-right text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+        <p className="min-w-[110px] text-right text-sm font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
           PKR {(Number(product.price || 0) * item.quantity).toLocaleString()}
         </p>
 
         <button
           type="button"
           onClick={handleRemove}
-          className="text-xs font-semibold uppercase tracking-wider text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+          className="ui-btn-danger px-3 py-1.5"
         >
           Remove
         </button>

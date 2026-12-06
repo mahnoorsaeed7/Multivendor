@@ -23,13 +23,22 @@ export default function Wishlist() {
   }, [wishlist.length]);
 
   return (
-    <main className="py-8">
-      <h1 className="mb-6 font-serif text-4xl text-neutral-900 dark:text-neutral-100">
-        Your wishlist
-      </h1>
-      {error && <p className="mb-3 text-sm text-red-700 dark:text-red-400">{error}</p>}
+    <main className="py-6">
+      <div className="mb-6">
+        <p className="ui-eyebrow">Saved items</p>
+        <h1 className="ui-page-title mt-1.5">
+          Your wishlist
+        </h1>
+      </div>
+      {error && (
+        <p className="mb-4 rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
+          {error}
+        </p>
+      )}
       {!products.length ? (
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">Your wishlist is empty.</p>
+        <div className="glass-surface rounded-2xl py-16 text-center">
+          <p className="text-sm text-[#5B626E] dark:text-[#A4AAB5]">Your wishlist is empty.</p>
+        </div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (

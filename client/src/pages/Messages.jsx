@@ -137,97 +137,101 @@ export default function Messages() {
   };
 
   return (
-    <main className="py-8">
+    <main className="py-6">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          <p className="ui-eyebrow">
             Marketplace inbox
           </p>
-          <h1 className="mt-2 font-serif text-4xl text-neutral-900 dark:text-neutral-100">
+          <h1 className="ui-page-title mt-1.5">
             Messages
           </h1>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="mt-2 text-sm text-[#5B626E] dark:text-[#A4AAB5]">
             Real-time buyer and seller messaging powered by Socket.IO with REST history recovery.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium dark:border-neutral-800 dark:bg-neutral-900">
+        <div className="glass-surface flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium">
           <span
             className={`h-2 w-2 rounded-full ${
               connected ? "bg-emerald-500" : "bg-amber-500"
             }`}
           />
-          <span className="text-neutral-700 dark:text-neutral-300">
+          <span className="text-[#3B4250] dark:text-[#D5D2CA]">
             {connected ? "Live connected" : connectionError ? "REST fallback" : "Connecting…"}
           </span>
         </div>
       </header>
 
       {error && (
-        <p className="mb-3 border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+        <p className="mb-4 rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
           {error}
         </p>
       )}
 
-      <div className="grid min-h-[520px] border border-neutral-200 bg-white md:grid-cols-[280px_1fr] dark:border-neutral-800 dark:bg-neutral-900">
-        <aside className="border-b border-neutral-200 md:border-b-0 md:border-r dark:border-neutral-800">
-          <h2 className="p-4 font-semibold text-neutral-900 dark:text-neutral-100">
+      <div className="glass-surface grid min-h-[520px] overflow-hidden rounded-2xl md:grid-cols-[290px_1fr]">
+        <aside className="border-b border-stone-900/8 md:border-b-0 md:border-r dark:border-white/8">
+          <h2 className="p-4 text-sm font-semibold uppercase tracking-wider text-[#5B626E] dark:text-[#A4AAB5]">
             Conversations
           </h2>
-          {conversations.map((conversation) => {
-            const other = conversation.participants.find(
-              (participant) => String(participant._id) !== String(userId)
-            );
-            const active = selected?._id === conversation._id;
-            return (
-              <button
-                key={conversation._id}
-                type="button"
-                onClick={() => setSelected(conversation)}
-                className={`block w-full border-t border-neutral-200 p-4 text-left transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-800/60 ${
-                  active ? "bg-neutral-100 dark:bg-neutral-800" : ""
-                }`}
-              >
-                <b className="text-sm text-neutral-900 dark:text-neutral-100">
-                  {other?.shopName || other?.name || "Member"}
-                </b>
-                <p className="truncate text-xs text-neutral-500 dark:text-neutral-400">
-                  {conversation.product?.title ||
-                    conversation.productTitleSnapshot ||
-                    "General conversation"}{" "}
-                  · {conversation.lastMessage || "No messages yet"}
-                </p>
-              </button>
-            );
-          })}
+          <div className="space-y-1 px-2 pb-3">
+            {conversations.map((conversation) => {
+              const other = conversation.participants.find(
+                (participant) => String(participant._id) !== String(userId)
+              );
+              const active = selected?._id === conversation._id;
+              return (
+                <button
+                  key={conversation._id}
+                  type="button"
+                  onClick={() => setSelected(conversation)}
+                  className={`block w-full rounded-xl p-3.5 text-left transition-colors ${
+                    active
+                      ? "bg-[#273647]/10 dark:bg-white/10"
+                      : "hover:bg-stone-900/5 dark:hover:bg-white/6"
+                  }`}
+                >
+                  <b className="text-sm font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
+                    {other?.shopName || other?.name || "Member"}
+                  </b>
+                  <p className="mt-0.5 truncate text-xs text-[#5B626E] dark:text-[#A4AAB5]">
+                    {conversation.product?.title ||
+                      conversation.productTitleSnapshot ||
+                      "General conversation"}{" "}
+                    · {conversation.lastMessage || "No messages yet"}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
           {!conversations.length && (
-            <p className="px-4 pb-4 text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="px-4 pb-4 text-sm text-[#5B626E] dark:text-[#A4AAB5]">
               No messages yet. Open a product and select Message seller.
             </p>
           )}
         </aside>
 
         <section className="flex min-h-[520px] flex-col">
-          <div className="border-b border-neutral-200 p-4 font-semibold text-neutral-900 dark:border-neutral-800 dark:text-neutral-100">
+          <div className="border-b border-stone-900/8 px-5 py-4 text-sm font-semibold text-[#1F242D] dark:border-white/8 dark:text-[#ECEAE3]">
             {selected
               ? selected.product?.title || selected.productTitleSnapshot || "Conversation"
               : "Choose a conversation"}
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto p-5">
             {messages.map((message) => {
               const isMine = String(message.sender?._id || message.sender) === String(userId);
               return (
                 <div
                   key={message._id}
-                  className={`max-w-[85%] rounded p-3 text-sm ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     isMine
-                      ? "ml-auto bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950"
-                      : "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
+                      ? "ml-auto bg-[#273647] text-[#F8F7F4] shadow-xs dark:bg-[#E7E4DC] dark:text-[#15181E]"
+                      : "glass-subtle text-[#1F242D] dark:text-[#ECEAE3]"
                   }`}
                 >
                   <p>{message.text}</p>
-                  <p className="mt-1 text-[10px] opacity-65">
+                  <p className="mt-1.5 text-[10px] opacity-65">
                     {message.sender?.name || "Member"} ·{" "}
                     {new Date(message.createdAt).toLocaleString()}
                   </p>
@@ -240,10 +244,10 @@ export default function Messages() {
           {selected && (
             <form
               onSubmit={submit}
-              className="flex gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800"
+              className="flex gap-2.5 border-t border-stone-900/8 p-3.5 dark:border-white/8"
             >
               <input
-                className="min-w-0 flex-1 border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                className="ui-input min-w-0 flex-1"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Write a message…"
@@ -252,7 +256,7 @@ export default function Messages() {
               <button
                 type="submit"
                 disabled={sending || !text.trim()}
-                className="bg-black px-4 py-2 text-xs font-bold uppercase text-white disabled:opacity-50 dark:bg-white dark:text-neutral-950"
+                className="ui-btn-primary px-5"
               >
                 {sending ? "Sending" : "Send"}
               </button>

@@ -89,27 +89,31 @@ const Checkout = () => {
 
   if (cartLoading) {
     return (
-      <main className="mx-auto max-w-5xl px-6 py-12 md:px-12">
-        <p className="font-sans text-sm text-neutral-600 dark:text-neutral-400">
-          Loading checkout…
-        </p>
+      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <div className="glass-surface inline-block rounded-2xl px-6 py-4">
+          <p className="font-sans text-sm text-[#5B626E] animate-pulse dark:text-[#A4AAB5]">
+            Loading checkout…
+          </p>
+        </div>
       </main>
     );
   }
 
   if (items.length === 0) {
     return (
-      <main className="mx-auto max-w-5xl px-6 py-12 md:px-12">
-        <h1 className="font-serif text-4xl tracking-tight text-neutral-900 dark:text-neutral-100">
-          Your cart is empty
-        </h1>
-        <button
-          type="button"
-          onClick={() => navigate("/products")}
-          className="mt-8 bg-black px-5 py-3 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] dark:bg-white dark:text-neutral-950"
-        >
-          Return to marketplace
-        </button>
+      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div className="glass-surface rounded-2xl p-8 py-14 text-center">
+          <h1 className="ui-page-title">
+            Your cart is empty
+          </h1>
+          <button
+            type="button"
+            onClick={() => navigate("/products")}
+            className="ui-btn-primary mt-6 px-6 py-3"
+          >
+            Return to marketplace
+          </button>
+        </div>
       </main>
     );
   }
@@ -120,17 +124,17 @@ const Checkout = () => {
   const displayTotal = couponPreview?.total ?? subtotal;
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12 md:px-12">
-      <div className="grid gap-12 lg:grid-cols-[1fr_380px]">
-        <section>
-          <p className="font-sans text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+    <main className="mx-auto max-w-6xl px-2 py-6 sm:px-4">
+      <div className="grid gap-8 lg:grid-cols-[1fr_390px]">
+        <section className="glass-surface rounded-2xl p-6 sm:p-8">
+          <p className="ui-eyebrow">
             Checkout
           </p>
-          <h1 className="mt-3 max-w-2xl font-serif text-5xl tracking-tight text-neutral-900 dark:text-neutral-100">
+          <h1 className="ui-page-title mt-2 max-w-2xl">
             Review your order
           </h1>
 
-          <div className="mt-10 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+          <div className="mt-7 divide-y divide-stone-900/8 border-y border-stone-900/8 dark:divide-white/8 dark:border-white/8">
             {items.map((item: any, index: number) => {
               const product = item?.product || {};
               const title = product.title || "Item";
@@ -139,16 +143,16 @@ const Checkout = () => {
               const key = product._id || index;
 
               return (
-                <article key={key} className="grid gap-4 py-6 sm:grid-cols-[1fr_auto]">
+                <article key={key} className="grid gap-4 py-5 sm:grid-cols-[1fr_auto]">
                   <div>
-                    <h2 className="line-clamp-2 font-serif text-xl text-neutral-900 dark:text-neutral-100">
+                    <h2 className="line-clamp-2 font-serif text-lg font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                       {title}
                     </h2>
-                    <p className="mt-1 font-sans text-sm text-neutral-500 dark:text-neutral-400">
+                    <p className="mt-1 font-sans text-sm text-[#5B626E] dark:text-[#A4AAB5]">
                       Qty {quantity}
                     </p>
                   </div>
-                  <p className="font-sans text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                  <p className="font-sans text-sm font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                     PKR {(price * quantity).toLocaleString()}
                   </p>
                 </article>
@@ -157,17 +161,17 @@ const Checkout = () => {
           </div>
         </section>
 
-        <aside className="h-fit border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-          <p className="font-sans text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
+        <aside className="glass-surface h-fit rounded-2xl p-6">
+          <p className="ui-eyebrow">
             Order summary
           </p>
 
-          <div className="mt-6 space-y-3 font-sans text-sm">
+          <div className="mt-5 space-y-3 font-sans text-sm">
             <div className="flex justify-between">
-              <span className="text-neutral-500 dark:text-neutral-400">
+              <span className="text-[#5B626E] dark:text-[#A4AAB5]">
                 {couponPreview ? "Subtotal (after active events)" : "Cart preview"}
               </span>
-              <span className="font-medium text-neutral-900 dark:text-neutral-100">
+              <span className="font-medium text-[#1F242D] dark:text-[#ECEAE3]">
                 PKR {Number(displaySubtotal).toLocaleString()}
               </span>
             </div>
@@ -183,18 +187,18 @@ const Checkout = () => {
                 <span>-PKR {Number(displayDiscount).toLocaleString()}</span>
               </div>
             )}
-            <div className="flex justify-between border-t border-neutral-200 pt-4 dark:border-neutral-800">
-              <span className="font-medium text-neutral-900 dark:text-neutral-100">Total</span>
-              <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+            <div className="flex justify-between border-t border-stone-900/8 pt-4 dark:border-white/8">
+              <span className="font-semibold text-[#1F242D] dark:text-[#ECEAE3]">Total</span>
+              <span className="text-base font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                 PKR {Number(displayTotal).toLocaleString()}
               </span>
             </div>
           </div>
 
           {shippingAddress ? (
-            <div className="mt-5 border-t border-neutral-200 pt-4 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
-              <b className="text-neutral-900 dark:text-neutral-100">Shipping to</b>
-              <p>
+            <div className="glass-subtle mt-5 rounded-xl p-3.5 text-xs text-[#4F5663] dark:text-[#B8BDC7]">
+              <b className="font-semibold text-[#1F242D] dark:text-[#ECEAE3]">Shipping to</b>
+              <p className="mt-1">
                 {shippingAddress.recipient} · {shippingAddress.phone}
               </p>
               <p>
@@ -204,18 +208,18 @@ const Checkout = () => {
               <button
                 type="button"
                 onClick={() => navigate("/profile")}
-                className="mt-1 inline-block underline hover:text-black dark:hover:text-white"
+                className="mt-1.5 inline-block font-medium underline hover:text-[#1F242D] dark:hover:text-[#ECEAE3]"
               >
                 Change saved addresses in profile
               </button>
             </div>
           ) : (
-            <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="mt-4 text-xs text-[#5B626E] dark:text-[#A4AAB5]">
               No saved delivery address.{" "}
               <button
                 type="button"
                 onClick={() => navigate("/profile")}
-                className="underline text-neutral-800 dark:text-neutral-200"
+                className="underline font-medium text-[#1F242D] dark:text-[#ECEAE3]"
               >
                 Add one in your profile
               </button>{" "}
@@ -226,7 +230,7 @@ const Checkout = () => {
           <div className="mt-5">
             <label
               htmlFor="coupon-code"
-              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400"
+              className="ui-eyebrow mb-2 block"
             >
               Seller coupon code (optional)
             </label>
@@ -240,14 +244,14 @@ const Checkout = () => {
                   setCouponMessage(null);
                   setCouponError(null);
                 }}
-                className="min-w-0 flex-1 border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500"
+                className="ui-input min-w-0 flex-1"
                 placeholder="Optional coupon code"
               />
               <button
                 type="button"
                 onClick={handleApplyCoupon}
                 disabled={checkingCoupon || !couponCode.trim()}
-                className="border border-neutral-300 px-3 py-2 text-xs font-bold uppercase tracking-wider text-neutral-800 hover:border-black disabled:opacity-40 dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-white"
+                className="ui-btn-secondary px-3.5"
               >
                 {checkingCoupon ? "..." : "Apply"}
               </button>
@@ -258,18 +262,18 @@ const Checkout = () => {
               </p>
             )}
             {couponError && (
-              <p className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+              <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">
                 {couponError}
               </p>
             )}
-            <p className="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="mt-2 text-xs leading-relaxed text-[#7C828D] dark:text-[#8B92A0]">
               Coupons are optional and apply only to the issuing seller’s products. Final totals are
               calculated authoritatively on the server.
             </p>
           </div>
 
           {error && (
-            <div className="mt-6 border border-red-300 bg-red-50 p-4 font-sans text-sm text-red-800 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+            <div className="mt-5 rounded-xl border border-rose-300/80 bg-rose-50/80 p-3.5 font-sans text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
               {error}
             </div>
           )}
@@ -278,7 +282,7 @@ const Checkout = () => {
             type="button"
             onClick={handleCheckout}
             disabled={submitting || !shippingAddress}
-            className="mt-8 w-full bg-black px-5 py-3.5 font-sans text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] dark:bg-white dark:text-neutral-950"
+            className="ui-btn-primary mt-6 w-full py-3"
           >
             {submitting ? "Preparing payment…" : "Continue to payment"}
           </button>

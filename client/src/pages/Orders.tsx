@@ -42,43 +42,45 @@ const Orders = () => {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-6xl px-6 py-12 md:px-12">
-        <p className="font-sans text-sm text-neutral-600 dark:text-neutral-400">Loading orders…</p>
+      <main className="mx-auto max-w-6xl px-4 py-10">
+        <div className="glass-surface inline-block rounded-2xl px-6 py-4">
+          <p className="font-sans text-sm text-[#5B626E] animate-pulse dark:text-[#A4AAB5]">Loading orders…</p>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12 md:px-12">
+    <main className="mx-auto max-w-6xl px-2 py-6 sm:px-4">
       <div className="max-w-3xl">
-        <p className="font-sans text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+        <p className="ui-eyebrow">
           Account
         </p>
-        <h1 className="mt-3 font-serif text-5xl tracking-tight text-neutral-900 dark:text-neutral-100">
+        <h1 className="ui-page-title mt-1.5">
           Your orders
         </h1>
       </div>
 
       {error && (
-        <div className="mt-6 border border-red-200 bg-red-50 p-4 font-sans text-sm text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200">
+        <div className="mt-6 rounded-xl border border-rose-300/80 bg-rose-50/80 p-4 font-sans text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
           {error}
         </div>
       )}
 
       {orders.length === 0 ? (
-        <div className="mt-12 border-y border-neutral-200 py-12 dark:border-neutral-800">
-          <p className="font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+        <div className="glass-surface mt-8 rounded-2xl p-8 py-12 text-center">
+          <p className="ui-section-title">
             No orders yet.
           </p>
           <Link
             to="/products"
-            className="mt-4 inline-block font-sans text-sm text-neutral-700 underline hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white"
+            className="ui-btn-primary mt-5"
           >
             Start shopping
           </Link>
         </div>
       ) : (
-        <div className="mt-12 space-y-4">
+        <div className="mt-8 space-y-4">
           {orders.map((order: any) => {
             const canPay =
               order.orderStatus === "pending_payment" &&
@@ -87,37 +89,37 @@ const Orders = () => {
             return (
               <article
                 key={order._id}
-                className="border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900"
+                className="glass-surface rounded-2xl p-6"
               >
-                <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                   <div>
-                    <p className="font-sans text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                    <p className="ui-eyebrow">
                       Order
                     </p>
-                    <h2 className="mt-2 font-serif text-2xl text-neutral-900 dark:text-neutral-100">
+                    <h2 className="mt-1.5 font-serif text-xl font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                       #{order._id.slice(-8)}
                     </h2>
-                    <p className="mt-2 font-sans text-sm text-neutral-500 dark:text-neutral-400">
+                    <p className="mt-1.5 font-sans text-sm text-[#5B626E] dark:text-[#A4AAB5]">
                       {new Date(order.createdAt).toLocaleDateString()}
                     </p>
                   </div>
 
                   <div className="text-left md:text-right">
-                    <p className="font-sans text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                    <p className="ui-eyebrow">
                       Status
                     </p>
-                    <p className="mt-2 font-sans text-sm font-medium capitalize text-emerald-800 dark:text-emerald-400">
+                    <p className="mt-1.5 inline-block rounded-full bg-emerald-50/85 px-3 py-0.5 font-sans text-xs font-semibold capitalize text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
                       {statusLabel(order.orderStatus)}
                     </p>
-                    <p className="mt-1 font-sans text-sm capitalize text-neutral-600 dark:text-neutral-300">
+                    <p className="mt-1.5 font-sans text-xs capitalize text-[#5B626E] dark:text-[#A4AAB5]">
                       Payment: {statusLabel(order.paymentStatus)}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 pt-5 font-sans text-sm dark:border-neutral-800">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-stone-900/8 pt-4 font-sans text-sm dark:border-white/8">
                   <div className="flex flex-wrap items-center gap-4">
-                    <span className="text-neutral-700 dark:text-neutral-300">
+                    <span className="text-[#4F5663] dark:text-[#B8BDC7]">
                       {order.items.length} item{order.items.length !== 1 ? "s" : ""}
                     </span>
                     {canPay && (
@@ -125,7 +127,7 @@ const Orders = () => {
                         type="button"
                         onClick={() => handlePayNow(order._id)}
                         disabled={payingOrderId === order._id}
-                        className="bg-black px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-neutral-950"
+                        className="ui-btn-primary"
                       >
                         {payingOrderId === order._id ? "Redirecting…" : "Complete payment"}
                       </button>
@@ -143,7 +145,7 @@ const Orders = () => {
                         Coupon savings: PKR {Number(order.discount).toLocaleString()}
                       </p>
                     )}
-                    <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                    <span className="text-base font-semibold text-[#1F242D] dark:text-[#ECEAE3]">
                       PKR {Number(order.total).toLocaleString()}
                     </span>
                   </div>
