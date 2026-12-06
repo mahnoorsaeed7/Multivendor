@@ -1,5 +1,4 @@
 import "dotenv/config";
-import dns from "node:dns";
 import http from "node:http";
 
 import express from "express";
@@ -19,11 +18,7 @@ import accountRoutes from "./routes/accountRoutes.js";
 import marketplaceRoutes from "./routes/marketplaceRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
-import { initSocketServer } from "./services/socket.js";
-
-if (process.env.NODE_ENV !== "test") {
-  dns.setServers(["8.8.8.8", "1.1.1.1"]);
-}
+import { getIO, initSocketServer } from "./services/socket.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -48,7 +43,7 @@ export const validateEnvironment = () => {
 export const getAllowedOrigins = () =>
   [process.env.CLIENT_URL]
     .filter(Boolean)
-    .map((origin) => origin.replace(/\/$/, ""));
+    .map((origin) => origin.trim().replace(/\/$/, ""));
 
 app.use(
   cors({
@@ -83,6 +78,16 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Connect to MongoDB on demand for Vercel serverless invocations before REST routes execute.
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/test", testRoutes);
 app.use("/api/products", productRoutes);
@@ -102,35 +107,45 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
+let httpServerInstance = null;
+
 export const createHttpServer = () => {
-  const httpServer = http.createServer(app);
-  initSocketServer(httpServer, { allowedOrigins: getAllowedOrigins() });
-  return httpServer;
+  if (httpServerInstance && getIO()) {
+    return httpServerInstance;
+  }
+
+  const server = http.createServer(app);
+  initSocketServer(server, { allowedOrigins: getAllowedOrigins });
+  httpServerInstance = server;
+  return server;
 };
+
+export const httpServer = createHttpServer();
 
 export const startServer = async () => {
   validateEnvironment();
   await connectDB();
 
-  const httpServer = createHttpServer();
+  const server = createHttpServer();
   await new Promise((resolveListen) => {
-    httpServer.listen(PORT, () => {
+    server.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
       resolveListen();
     });
   });
 
-  return httpServer;
+  return server;
 };
 
 const isMainModule =
   process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-if (isMainModule) {
+if (isMainModule && !process.env.VERCEL) {
   startServer().catch((error) => {
     console.error("Server startup failed:", error.message);
     process.exit(1);
   });
 }
 
-export default app;
+export { app };
+export default httpServer;

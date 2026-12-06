@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 import { useAuth } from "./AuthContext.jsx";
 
 const SocketContext = createContext(null);
-const SOCKET_URL = import.meta.env?.VITE_API_URL || "http://localhost:5000";
+const SOCKET_URL = (import.meta.env?.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
 
 export const SocketProvider = ({ children }) => {
   const { user, loading: authLoading } = useAuth();
@@ -29,7 +29,7 @@ export const SocketProvider = ({ children }) => {
 
     const client = io(SOCKET_URL, {
       withCredentials: true,
-      transports: ["websocket", "polling"],
+      transports: ["websocket"],
       reconnection: true,
       reconnectionAttempts: 10,
       reconnectionDelay: 1000,

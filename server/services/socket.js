@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import User from "../models/User.js";
 import Conversation from "../models/Conversation.js";
+import { connectDB } from "../config/db.js";
 
 let ioInstance = null;
 
@@ -30,10 +31,14 @@ export const initSocketServer = (httpServer, { allowedOrigins = [] } = {}) => {
     return ioInstance;
   }
 
+  const resolveAllowedOrigins = () =>
+    typeof allowedOrigins === "function" ? allowedOrigins() : allowedOrigins;
+
   const io = new Server(httpServer, {
     cors: {
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        const origins = resolveAllowedOrigins();
+        if (!origin || origins.includes(origin)) {
           callback(null, true);
           return;
         }
@@ -52,6 +57,14 @@ export const initSocketServer = (httpServer, { allowedOrigins = [] } = {}) => {
       }
 
       const decoded = jwt.verify(token, process.env.SESSION_SECRET);
+
+      try {
+        await connectDB();
+      } catch (dbError) {
+        console.error("Socket.IO database connection failed:", dbError.message);
+        return next(new Error("Database connection unavailable"));
+      }
+
       const user = await User.findById(decoded.userId).select("-__v -googleId");
       if (!user) {
         return next(new Error("User no longer exists"));
@@ -80,6 +93,7 @@ export const initSocketServer = (httpServer, { allowedOrigins = [] } = {}) => {
           return;
         }
 
+        await connectDB();
         const conversation = await Conversation.findOne({
           _id: conversationId,
           participants: socket.user._id,

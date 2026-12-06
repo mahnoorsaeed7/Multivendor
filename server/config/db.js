@@ -80,25 +80,69 @@
 import dns from "node:dns";
 import mongoose from "mongoose";
 
-// Use process-level DNS servers for MongoDB Atlas SRV resolution.
-// This does not modify Windows network settings.
-dns.setServers(["1.1.1.1", "8.8.8.8"]);
+// Use process-level DNS servers for MongoDB Atlas SRV resolution only in local
+// non-Vercel development. This never alters Windows DNS settings and avoids
+// overriding Vercel or production DNS resolution.
+if (
+  !process.env.VERCEL &&
+  process.env.NODE_ENV !== "production" &&
+  process.env.NODE_ENV !== "test"
+) {
+  dns.setServers(["1.1.1.1", "8.8.8.8"]);
+}
 
-export const connectDB = async () => {
-  const mongoURI = process.env.MONGO_URI?.trim();
-
-  if (!mongoURI) {
-    throw new Error("MONGO_URI is missing from server/.env");
-  }
-
-  const connection = await mongoose.connect(mongoURI, {
-    serverSelectionTimeoutMS: 15000,
+const globalForMongoose = globalThis;
+const cached =
+  globalForMongoose.__mongooseCache ||
+  (globalForMongoose.__mongooseCache = {
+    conn: null,
+    promise: null,
+    listenersAttached: false,
   });
 
-  console.log(
-    `MongoDB Atlas Connected: ${connection.connection.host}`
-  );
+if (!cached.listenersAttached) {
+  mongoose.connection.on("disconnected", () => {
+    cached.conn = null;
+    cached.promise = null;
+  });
+  cached.listenersAttached = true;
+}
 
-  return connection;
+export const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    cached.conn = mongoose;
+    return cached.conn;
+  }
+
+  if (mongoose.connection.readyState === 2 && !cached.promise) {
+    await mongoose.connection.asPromise();
+    cached.conn = mongoose;
+    return cached.conn;
+  }
+
+  if (!cached.promise) {
+    const mongoURI = process.env.MONGO_URI?.trim();
+
+    if (!mongoURI) {
+      throw new Error("MONGO_URI is not configured");
+    }
+
+    cached.promise = mongoose
+      .connect(mongoURI, {
+        serverSelectionTimeoutMS: 15000,
+      })
+      .then((connection) => {
+        console.log(`MongoDB Atlas Connected: ${connection.connection.host}`);
+        return connection;
+      })
+      .catch((error) => {
+        cached.promise = null;
+        cached.conn = null;
+        throw error;
+      });
+  }
+
+  cached.conn = await cached.promise;
+  return cached.conn;
 };
 
